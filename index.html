@@ -193,6 +193,11 @@ button.stt.okb{color:var(--ok)}
 .tl{width:48px;height:44px;border-radius:8px;border:2px solid var(--rule);background:linear-gradient(0deg,color-mix(in srgb,var(--ok) 28%,transparent) var(--p),var(--bg) var(--p));color:var(--ink);font:inherit;font-stretch:112%;font-weight:800;font-size:16px;cursor:pointer;padding:0}
 .tl.ok{border-color:var(--ok);border-width:3px;color:var(--ok)}
 .tl.rec{background:var(--red);border-color:var(--red);color:#fff}.oc2.rec{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}.nn.rc{color:var(--red);font-weight:800;font-size:13px;letter-spacing:0}.oc2.rw{position:relative}.oc2.rw .och .nn{align-self:end;margin-top:26px}.recp{position:absolute;top:10px;right:14px;width:20px;height:20px;padding:0;border-radius:50%;border:0;background:#b4bac6;font-size:0;cursor:pointer;z-index:2;box-shadow:0 0 0 6px transparent}.recp.on{background:var(--red)}.rdot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px}.recp:disabled{cursor:default;opacity:.6}
+.ol.xi{padding-left:26px;background:var(--bg);border-left:3px solid var(--rule)}.ol.xi.ok{border-left-color:var(--ok)}.xin{min-width:0;font-weight:700;font-size:13px;line-height:1.2;padding:4px 0}.chv{margin-left:6px;color:var(--mute);font-size:14px}.xo{border:0;background:transparent;color:var(--mute);font-size:16px;width:26px;height:36px;cursor:pointer;padding:0}
+.wg{display:inline-flex;gap:4px;justify-content:flex-end;align-items:center;width:84px}.wbr.bu,.wbr.un{min-width:0;width:38px;height:38px;padding:0;font-size:18px;line-height:1;border-radius:8px;position:relative}.wbr.bu sup{position:absolute;top:1px;right:3px;font-size:10px;font-weight:800;color:var(--bg)}.wbr.bu.on{background:var(--ink)}.wbr.un{font-size:20px;color:var(--ink)}
+.ol{grid-template-columns:minmax(0,1fr) auto 84px}.ol.xi{grid-template-columns:minmax(0,1fr) auto 84px}.ol .wtag{justify-self:end;white-space:nowrap}
+.tc.cp{grid-template-columns:auto minmax(0,1fr) auto auto}.tc.cp .wsc{margin-top:4px}.tc.cp .wc1{white-space:nowrap}.tc.cp .cpn b{overflow-wrap:anywhere}
+.chv{flex:none;margin-left:4px}#ov .ol .on1 .nt{flex:1 1 auto;font-size:14px;line-height:1.15}.wg{width:80px}.ol{grid-template-columns:minmax(0,1fr) auto 80px}.ol.xi{grid-template-columns:minmax(0,1fr) auto 80px}.dgt tr.wd td{opacity:.5}.stk{text-decoration:line-through}.tc.cp .cph{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}.tc.cp .cph .wtag{margin:0}.tc.cp .finl{display:block;margin-top:2px}.tc.cp .finl .fin{margin:0 4px 0 0}.tc.cp .wsc{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px 6px}.wtag{display:inline-block;white-space:nowrap;vertical-align:middle;margin-left:4px}.tc.cp{grid-template-columns:auto minmax(0,1fr) auto}.tc.cp .cpn b{display:inline}.tc.cp .cpn small{display:block}.ol.cl .on1 b{white-space:normal;overflow:visible}.wdg{font-size:13px;white-space:nowrap}
 .recb{display:block;width:100%;min-height:44px;border:0;border-top:1px solid var(--rule);background:var(--bg);color:var(--red);font:inherit;font-weight:800;font-size:14px;cursor:pointer}.recb.on{background:var(--red);color:#fff}.recb:disabled{cursor:default;opacity:.5}
 .tl.cl{background:var(--rule);border-color:var(--rule);color:var(--mute);opacity:.85}
 .wbr{min-height:40px;min-width:60px;padding:0 8px;border-radius:8px;border:2px solid var(--rule);background:var(--bg);color:var(--mute);font:inherit;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}
@@ -291,9 +296,10 @@ function applyCfg(){
  rows.forEach(r=>{let all;
   if(r.k==='x'){r.qty=cfg.qty&&cfg.qty[r.id]!=null?cfg.qty[r.id]:r.q0;const sc={...r.sc0};Object.entries(cfg.need||{}).forEach(([k,v])=>{const[i,sid]=k.split('_');if(i===r.id)sc[sid]=v});Object.keys(sc).forEach(k=>{if(!(sc[k]>0))delete sc[k]});all=sc}
   else all={...r.sc0};
-  r.scAll=all;const av=r.qty-wrapN(r),sc={};
-  Object.keys(all).forEach(k=>{const v=Math.min(all[k],av);if(v>0)sc[k]=v});r.sc=sc})}
-const wrapN=r=>Math.max(0,Math.min(r.qty,(cfg.wrap&&cfg.wrap[r.id])||0));
+  r.scAll=all;const sc={};r.wb=r.k==='x'?(((cfg.wi&&cfg.wi[r.id])||0)&((1<<r.qty)-1)):0;
+  Object.keys(all).forEach(k=>{const v=r.k==='x'?pc(((1<<all[k])-1)&~r.wb):Math.min(all[k],r.qty-wrapN(r));if(v>0)sc[k]=v});r.sc=sc})}
+const pc=n=>{let c=0;while(n>0){c+=n&1;n=Math.floor(n/2)}return c};
+const wrapN=r=>r.k==='x'?pc(((cfg.wi&&cfg.wi[r.id])||0)&((1<<r.qty)-1)):Math.max(0,Math.min(r.qty,(cfg.wrap&&cfg.wrap[r.id])||0));
 const isWr=r=>wrapN(r)>=r.qty;
 const isRec=sid=>!!(cfg.recs&&cfg.recs[sid])&&!isDone(sid);
 const isDone=sid=>!!(cfg.done&&cfg.done[sid]);
@@ -310,7 +316,12 @@ function doc(id){const d=S[id]||{};if(d.s)return{req:!!d.req,s:d.s};
  const r=byId[id],o={req:!!d.req,s:{}};
  if(d.ves||d.maq||d.mic){const f=scs(r)[0];if(f)o.s[f]={ves:d.ves||0,maq:d.maq||0,mic:d.mic||0,t:d.t||{}}}
  return o}
-const getU=(id,sid)=>{const u=doc(id).s[sid];return u?{...zu(),...u}:zu()};
+const XK={ves:'vi',maq:'mi',mic:'ii'};
+const maskX=(r,sid)=>((1<<((r.scAll&&r.scAll[sid])||0))-1)&~(r.wb||0);
+const getU=(id,sid)=>{const u=doc(id).s[sid],o=u?{...zu(),...u}:zu(),r=byId[id];
+ if(r&&r.k==='x'){const m=maskX(r,sid);Object.keys(XK).forEach(f=>{const k=XK[f];o[k]=o[k]!=null?o[k]:(1<<(o[f]||0))-1;o[f]=pc(o[k]&m)});o.vwi=(o.vwi||0)&~o.vi;o.mwi=(o.mwi||0)&~o.mi}
+ return o};
+const bitOf=(r,sid,f,i)=>!!((getU(r.id,sid)[XK[f]]||0)&(1<<i));
 const MIC={t1:['22','30','31'],t3:['22','30','31'],t2:['30','31']};
 const reqU=(id,sid)=>{const d=doc(id),u=d.s[sid];if(u&&u.rq!=null)return !!u.rq;return d.req?true:(MIC[id]||[]).includes(sid)};
 const luU=(r,sid)=>{const g=getU(r.id,sid),n=r.sc[sid];return Math.min(n,g.ves,g.maq,reqU(r.id,sid)?g.mic:n)};
@@ -327,7 +338,16 @@ function write(id,obj){
 function act(id,sid,a){
  if(ro())return;const r=byId[id],d=JSON.parse(JSON.stringify(doc(id))),T=r.sc[sid],s=hhmm();
  const u=d.s[sid]=d.s[sid]?{...zu(),...d.s[sid]}:zu();u.t=u.t||{};
- const off=x=>{x.mic=0;x.t=x.t||{};delete x.t.mic};
+ const off=x=>{x.mic=0;x.ii=0;x.t=x.t||{};delete x.t.mic};
+ if(r.k==='x'&&a!=='req'&&a!=='reqall'){
+  const m=maskX(r,sid),g=getU(id,sid);u.vi=g.vi;u.mi=g.mi;u.ii=g.ii;u.vwi=g.vwi;u.mwi=g.mwi;const WK={ves:'vwi',maq:'mwi'};
+  const [aa,ix]=a.split('#');
+  if(ix!=null){const k=XK[aa],w=WK[aa],bit=1<<(+ix);if(!(m&bit))return;
+   if(w){if(u[k]&bit){u[k]&=~bit;u[w]&=~bit}else if(u[w]&bit){u[w]&=~bit;u[k]|=bit;u.t[aa]=s}else{u[w]|=bit}}else{u[k]=(u[k]^bit);if(u[k]&bit)u.t[aa]=s}}
+  else if(aa==='all'){if(luU(r,sid)>=T){u.vi=u.vi&~m;u.mi=u.mi&~m;u.ii=u.ii&~m;u.vwi=0;u.mwi=0;u.t={}}else{u.vwi=0;u.mwi=0;u.vi|=m;u.mi|=m;u.t.ves=u.t.ves||s;u.t.maq=u.t.maq||s;if(reqU(id,sid)){u.ii|=m;u.t.mic=u.t.mic||s}}}
+  else{const k=XK[aa],cur=u[k]&m;if(cur===m&&m){if(aa==='mic'){u.rq=false;u.ii=0;delete u.t.mic}else{u[k]=u[k]&~m;delete u.t[aa]}}else{const fr=m&~cur,low=fr&-fr;u[k]|=low;if(WK[aa])u[WK[aa]]&=~low;u.t[aa]=s}}
+  u.ves=pc(u.vi&m);u.maq=pc(u.mi&m);u.mic=pc(u.ii&m);
+  write(id,d);return}
  if(a==='req'){u.rq=!reqU(id,sid);if(!u.rq)off(u)}
  else if(a==='reqall'){const ss=scs(r),on=!ss.every(x=>reqU(id,x));ss.forEach(x=>{const y=d.s[x]=d.s[x]?{...zu(),...d.s[x]}:zu();y.rq=on;if(!on)off(y)})}
  else if(a==='all'){if(luU(r,sid)>=T){u.ves=0;u.maq=0;u.vw=0;u.mw=0;u.mic=0;u.t={}}else{u.vw=0;u.mw=0;u.ves=Math.max(u.ves,T);u.maq=Math.max(u.maq,T);u.t.ves=u.t.ves||s;u.t.maq=u.t.maq||s;if(reqU(id,sid)){u.mic=Math.max(u.mic,T);u.t.mic=u.t.mic||s}}}
@@ -347,7 +367,11 @@ function setCfg(id,kind,d){const r=byId[id];cfg={...cfg,need:{...(cfg.need||{})}
  if(kind==='n'){cfg.need[id+'_'+bsel]=Math.max(0,Math.min(99,(r.scAll[bsel]||0)+d))}
  else{cfg.qty[id]=Math.max(1,Math.min(99,r.qty+d))}
  saveCfg()}
-function setWrap(id,d){const r=byId[id];if(!r)return;const v=Math.max(0,Math.min(r.qty,wrapN(r)+d));
+function setWrapI(id,i){cfg={...cfg,wi:{...(cfg.wi||{})}};cfg.wi[id]=(cfg.wi[id]||0)^(1<<i);if(!cfg.wi[id])delete cfg.wi[id];saveCfg()}
+function setWrap(id,d){const r=byId[id];if(!r)return;
+ if(r.k==='x'){cfg={...cfg,wi:{...(cfg.wi||{})}};const full=(1<<r.qty)-1;let w=(cfg.wi[id]||0)&full;
+  if(d<=-r.qty)w=0;else if(d>0){const fr=full&~w;if(fr){let hi=1;while(hi*2<=fr)hi*=2;w|=hi}}else if(w){w&=w-1}
+  if(w)cfg.wi[id]=w;else delete cfg.wi[id];saveCfg();return}const v=Math.max(0,Math.min(r.qty,wrapN(r)+d));
  cfg={...cfg,wrap:{...(cfg.wrap||{})}};if(v>0)cfg.wrap[id]=v;else delete cfg.wrap[id];saveCfg()}
 function toggleDone(sid){cfg={...cfg,done:{...(cfg.done||{})}};if(cfg.done[sid])delete cfg.done[sid];else{cfg.done[sid]=1;if(cfg.recs&&cfg.recs[sid]){cfg.recs={...cfg.recs};delete cfg.recs[sid]}}saveCfg()}
 function toggleRec(sid){cfg={...cfg,recs:{...(cfg.recs||{})}};if(cfg.recs[sid])delete cfg.recs[sid];else cfg.recs[sid]=1;saveCfg()}
@@ -382,13 +406,30 @@ function bank(){
  return `<div class="ph" style="margin-top:18px"><div><h2 style="margin:0">Escena ${bsel}</h2><div class="who">${sc[1]} · <b class="dfb">${dfl(sc[0])}</b></div></div></div>`+
  rows.filter(r=>r.k==='x').map(r=>`<div class="bk"><div><b>${r.name}</b><div class="who">${r.qty} en set</div></div><div class="bkc"><small>Necesita en la ${bsel}</small>${st(r.id,'n',r.scAll[bsel]||0)}</div><div class="bkc"><small>Disponibles</small>${st(r.id,'q',r.qty)}</div></div>`).join('');
 }
-const wipU=(r,sid,f)=>{const u=getU(r.id,sid),w=f==='ves'?u.vw:f==='maq'?u.mw:0;return r.k==='t'&&!!w&&u[f]<r.sc[sid]};
+const wipU=(r,sid,f)=>{if(r.k==='x'){const g=getU(r.id,sid),w=f==='ves'?g.vwi:f==='maq'?g.mwi:0;return !!((w||0)&maskX(r,sid))&&g[f]<r.sc[sid]}
+ const u=getU(r.id,sid),w=f==='ves'?u.vw:f==='maq'?u.mw:0;return r.k==='t'&&!!w&&u[f]<r.sc[sid]};
 const sqb=(r,sid,f)=>{const T=r.sc[sid],n=getU(r.id,sid)[f],done=n>=T,part=n>0&&!done,wp=wipU(r,sid,f),lab=f==='ves'?'V':f==='maq'?'M':'Mic';
  return `<button class="sq ${f==='ves'?'v':f==='maq'?'m':'x'}${done?' on':wp?' wp':part?' part':''}" data-a="${f}" data-id="${r.id}" data-sc="${sid}"${ro()?' disabled':''}>${done||T===1?lab:n+'/'+T}</button>`};
 const sqs=(r,sid)=>sqb(r,sid,'ves')+sqb(r,sid,'maq')+(reqU(r.id,sid)?sqb(r,sid,'mic'):`<button class="sq x ghost" data-a="req" data-id="${r.id}" data-sc="${sid}"${ro()?' disabled':''} title="Activar micrófono">Mic</button>`);
 const stb=(r,sid)=>{const T=r.sc[sid],l=luU(r,sid),ok=l>=T;return `<button class="stt${ok?' okb':''}" data-a="all" data-id="${r.id}" data-sc="${sid}"${ro()?' disabled':''}>${ok?'LISTO':(T>1?l+'/'+T:(wipU(r,sid,'ves')||wipU(r,sid,'maq')?'en proceso':'falta'))}</button>`};
-const wrb=r=>ro()?'<span class="stt"></span>':`<button class="wbr${wrapN(r)>0?' on':''}" data-wrc="${r.id}">${r.qty>1?'Wrap '+wrapN(r)+'/'+r.qty:'Wrap'}</button>`;
-function wrLines(sid){return rows.filter(r=>isWr(r)&&r.scAll[sid]).map(r=>`<div class="ol cl"><span class="on1 sl"><b>${r.k==='t'?r.name:r.scAll[sid]+'× '+r.name}</b><small>${r.k==='t'?r.act:'Extras'}</small></span><span class="wtag">WRAP</span>${ro()?'':`<button class="wbr on" data-wrc="${r.id}">Quitar</button>`}</div>`).join('')}
+const openX=new Set();
+const sing=r=>{const w=r.name.split(' ');w[0]=w[0].replace(/s$/,'');return w[0]};
+const xk=(r,sid)=>r.id+'_'+sid;
+const isGrp=(r,sid)=>r.k==='x'&&(r.scAll[sid]||0)>1;
+const wipI=(r,sid,f,i)=>{const g=getU(r.id,sid);return !!(((f==='ves'?g.vwi:f==='maq'?g.mwi:0)||0)&(1<<i))};
+const sqi=(r,sid,i,f)=>{const on=bitOf(r,sid,f,i),wp=!on&&wipI(r,sid,f,i),lab=f==='ves'?'V':f==='maq'?'M':'Mic';return `<button class="sq ${f==='ves'?'v':f==='maq'?'m':'x'}${on?' on':wp?' wp':''}" data-a="${f}#${i}" data-id="${r.id}" data-sc="${sid}"${ro()?' disabled':''}>${lab}</button>`};
+function xsub(r,sid){if(!isGrp(r,sid)||!openX.has(xk(r,sid)))return '';
+ const n=r.scAll[sid],q=reqU(r.id,sid);let h='';
+ for(let i=0;i<n;i++){const w=!!((r.wb||0)&(1<<i));
+  if(w){h+=`<div class="ol xi cl"><span class="xin">${sing(r)} ${i+1}</span><span class="wtag">🌯 WRAP</span>${ro()?'':`<span class="wg"><button class="wbr un" data-wri="${r.id}:${i}" title="Deshacer wrap">↩</button></span>`}</div>`;continue}
+  const ok=bitOf(r,sid,'ves',i)&&bitOf(r,sid,'maq',i)&&(!q||bitOf(r,sid,'mic',i));
+  h+=`<div class="ol xi${ok?' ok':''}"><span class="xin">${sing(r)} ${i+1}</span><span class="sqs">${sqi(r,sid,i,'ves')}${sqi(r,sid,i,'maq')}${q?sqi(r,sid,i,'mic'):'<span class="sq x ghost" style="visibility:hidden">Mic</span>'}</span>${ro()?'':`<span class="wg"><button class="wbr bu" data-wri="${r.id}:${i}" title="Wrap: ya terminó">🌯</button></span>`}</div>`}
+ return h}
+const xchev=(r,sid)=>isGrp(r,sid)?`<button class="xo" data-xo="${xk(r,sid)}" aria-expanded="${openX.has(xk(r,sid))}" title="${openX.has(xk(r,sid))?'Ocultar':'Ver'} cada persona">${openX.has(xk(r,sid))?'▾':'▸'}</button>`:'';
+const wcell=r=>{if(ro())return '<span class="wg"></span>';const n=wrapN(r);
+ return `<span class="wg"><button class="wbr bu${n>0?' on':''}" data-wrc="${r.id}" title="Wrap: ya terminó">🌯${r.qty>1&&n>0?`<sup>${n}</sup>`:''}</button>${n>0?`<button class="wbr un" data-wr="${r.id}:-1" title="Deshacer wrap">↩</button>`:''}</span>`};
+const wrb=wcell;
+function wrLines(sid){return rows.filter(r=>isWr(r)&&r.scAll[sid]).map(r=>`<div class="ol cl"><span class="on1 sl"><b>${r.k==='t'?r.name:r.scAll[sid]+'× '+r.name}</b><small>${r.k==='t'?r.act:'Extras'}</small></span><span class="wtag">🌯 WRAP</span>${ro()?'':`<span class="wg"><button class="wbr un" data-wr="${r.id}:-${r.qty>1?r.qty:1}" title="Deshacer wrap">↩</button></span>`}</div>`).join('')}
 function cgente(sid){
  const rs=rows.filter(r=>r.scAll[sid]),t=rs.filter(r=>r.k==='t').map(r=>r.name+' ('+r.act+')'+(isWr(r)?' · WRAP':'')),x=rs.filter(r=>r.k==='x').map(r=>r.scAll[sid]+'× '+r.name);
  return `<div class="cg"><div><b>Talentos:</b> ${t.join(' · ')||'—'}</div>${x.length?`<div><b>Extras:</b> ${x.join(' · ')}</div>`:''}</div>`}
@@ -397,9 +438,10 @@ function llamado(){const ts=rows.filter(r=>r.k==='t'),xs=rows.filter(r=>r.k==='x
  const dot='<span class="dg-dot"></span>';
  const hd=(lab,sw)=>`<tr><th style="text-align:left;padding-left:10px">${lab}</th><th>${sw||''}</th>${sc.map(x=>`<th>${x}</th>`).join('')}</tr>`;
  const cell=(r,x)=>{const v=r.scAll[x]?(r.k==='x'?`<small>(${r.scAll[x]})</small>`:reqU(r.id,x)?mic:dot):'';return `<td class="mc${isDone(x)?' dn':''}">${v&&isDone(x)?`<span class="xx">${v}</span>`:v}</td>`};
- const trow=r=>{const c=callT[r.n]||['','','',''];return `<tr><td class="l"><b>${r.n}- ${r.name}</b><small>${r.act}</small></td><td>${r.fin?'<b class="fin" style="margin:0">'+c[3]+'</b>':'<span class="swf">'+c[3]+'</span>'}</td>${sc.map(x=>cell(r,x)).join('')}</tr>`};
- const xrow=r=>`<tr><td class="l" colspan="2"><b>${r.qty}× ${r.name}</b></td>${sc.map(x=>cell(r,x)).join('')}</tr>`;
- return `<table><colgroup><col style="width:35%"><col style="width:13%"></colgroup>${hd('Talentos','SWF')}${ts.map(trow).join('')}${xs.length?hd('Extras')+xs.map(xrow).join(''):''}</table><p class="who dgl">${mic.replace('width="13" height="17"','width="10" height="13"')} lleva micrófono · <span class="dg-dot"></span> va en la escena sin micrófono${xs.length?' · (n) personas en la escena':''}</p>`}
+ const wtg=r=>{const n=wrapN(r);return n>0&&!isWr(r)?` <span class="wdg">wrap ${n}/${r.qty}</span>`:''};
+ const trow=r=>{const c=callT[r.n]||['','','',''];return `<tr${isWr(r)?' class="wd"':''}><td class="l"><b class="${isWr(r)?'stk':''}">${r.n}- ${r.name}</b><small class="${isWr(r)?'stk':''}">${r.act}</small></td><td>${r.fin?'<b class="fin" style="margin:0">'+c[3]+'</b>':'<span class="swf">'+c[3]+'</span>'}</td>${sc.map(x=>cell(r,x)).join('')}</tr>`};
+ const xrow=r=>`<tr${isWr(r)?' class="wd"':''}><td class="l" colspan="2"><b class="${isWr(r)?'stk':''}">${r.qty}× ${r.name}</b>${wtg(r)}</td>${sc.map(x=>cell(r,x)).join('')}</tr>`;
+ return `<table><colgroup><col style="width:35%"><col style="width:13%"></colgroup>${hd('Talentos','SWF')}${ts.map(trow).join('')}${xs.length?hd('Extras')+xs.map(xrow).join(''):''}</table><p class="who dgl">${mic.replace('width="13" height="17"','width="10" height="13"')} lleva micrófono · <span class="dg-dot"></span> va en la escena sin micrófono${xs.length?' · (n) personas en la escena':''} · nombre tachado = wrap (ya terminó)</p>`}
 function arte(){return vsc().map(sc=>{const sid=sc[0],cd=isDone(sid),a=artOf(sd,sid),b=artOf(pr,sid),dv=artOf(dgV,sid),dp=artOf(dgP,sid),ds=artOf(dgS,sid),da=artOf(dgA,sid),dc=artOf(dgC,sid);
  const li=L=>L.length?`<ul class="al">${L.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="who" style="margin:4px 12px">—</p>';
  return `<div class="oc2${cd?' closed':''}"><div class="och" style="cursor:default"><span class="id">${sid}</span><span class="ds">${sc[1]}<br><b class="dfb">${dfl(sid)}</b></span><span class="nn" style="color:var(--ok)">${cd?'CERRADA ✓':''}</span>${isRec(sid)?'<span class="nn rc">RODANDO</span>':''}</div>${sy[sid]?`<div class="syn">${sy[sid]}</div>`:''}${dv.length?`<div class="at">Vestuario · ${dv.length}</div>${li(dv)}`:''}${da.length?`<div class="at">Armas · ${da.length}</div>${li(da)}`:''}${dc.length?`<div class="at">Cámara · ${dc.length}</div>${li(dc)}`:''}${dp.length?`<div class="at">Producción · ${dp.length}</div>${li(dp)}`:''}${ds.length?`<div class="at">Sonido · ${ds.length}</div>${li(ds)}`:''}<div class="at">Set dressing · ${a.length}</div>${li(a)}<div class="at">Props · ${b.length}</div>${li(b)}</div>`}).join('')}
@@ -409,21 +451,22 @@ function wrapStrip(){
 function overview(){
  return wrapStrip()+vsc().map(sc=>{const sid=sc[0],st=sceneStat(sid),p=pct(st),us=st.us.slice().sort((a,b)=>(a.r.k==='t'?0:1)-(b.r.k==='t'?0:1));
   const lines=us.map(u=>{const r=u.r,ok=okU(r,sid);
-   return `<div class="ol${ok?' ok':''}"><button class="on1 nb" data-go="${sid}"><em>${r.k==='t'?r.n:u.need+'×'}</em><span class="nt">${r.name}</span></button><span class="sqs">${sqs(r,sid)}</span>${wrb(r)}</div>`}).join('');
+   const g=isGrp(r,sid);
+   return `<div class="ol${ok?' ok':''}">${g?`<button class="on1 nb" data-xo="${xk(r,sid)}"><em>${u.need}×</em><span class="nt">${r.name}</span><span class="chv">${openX.has(xk(r,sid))?'▾':'▸'}</span></button>`:`<button class="on1 nb" data-go="${sid}"><em>${r.k==='t'?r.n:u.need+'×'}</em><span class="nt">${r.name}</span></button>`}<span class="sqs">${sqs(r,sid)}</span>${wrb(r)}</div>`+xsub(r,sid)}).join('');
   if(isDone(sid))return `<div class="oc2 closed" id="sc-${sid}"><button class="och" data-go="${sid}"><span class="id">${sid}</span><span class="ds">${sc[1]}<br><b class="dfb">${dfl(sid)}</b></span><span class="nn" style="color:var(--ok)">CERRADA ✓</span></button>${cgente(sid)}<button class="clb" data-dn="${sid}"${ro()?' disabled':''}>Reabrir escena</button></div>`;
   return `<div class="oc2 rw${st.done?' ok':''}${isRec(sid)?' rec':''}" id="sc-${sid}"><button class="och" data-go="${sid}"><span class="id">${sid}</span><span class="ds">${sc[1]}<br><b class="dfb">${dfl(sid)}</b></span><span class="nn${isRec(sid)?' rc':''}">${isRec(sid)?'RODANDO':st.done?'LISTA ✓':st.sg+'/'+st.sn}</span><i style="width:${p}%"></i></button><button class="recp${isRec(sid)?' on':''}" data-rc="${sid}"${ro()?' disabled':''} title="${isRec(sid)?'Rodando: tocar para quitar':'Marcar como rodando'}">●</button>${lines}${wrLines(sid)}<button class="clb" data-dn="${sid}"${ro()?' disabled':''}>Cerrar escena</button></div>`}).join('');
 }
 function talentos(k){
  return rows.filter(r=>r.k===k).sort((a,b)=>(isWr(b)?1:0)-(isWr(a)?1:0)||(sortBy==='name'?a.name.localeCompare(b.name,'es'):(a.k==='t'?a.n-b.n:rows.indexOf(a)-rows.indexOf(b)))).map(r=>{
   const w=wrapN(r),full=w>=r.qty;
-  const wc=ro()?'':(r.qty===1?`<button class="wb${full?' on':''}" data-wr="${r.id}:${full?-1:1}">${full?'Quitar wrap':'Wrap'}</button>`:`<span class="stp wst"><button data-wr="${r.id}:-1" aria-label="menos wrap">−</button><b>Wrap ${w}/${r.qty}</b><button data-wr="${r.id}:1" aria-label="más wrap">+</button></span>`);
-  const hd=`<span class="num">${r.k==='t'?r.n:r.qty+'×'}</span><div><b>${r.name}${r.fin?'<span class="fin">FIN</span>':''}</b><div class="who">${r.k==='t'?r.act:'Extras · '+r.qty+(r.qty>1?' personas':' persona')+(w>0?' · '+w+' con wrap':'')}</div></div>`;
+  const wc=ro()?'':(full?`<span class="wg"><button class="wbr un" data-wr="${r.id}:-${r.qty}" title="Deshacer wrap">↩</button></span>`:`<span class="wg"><button class="wbr bu${w>0?' on':''}" data-wr="${r.id}:1" title="Wrap: ya terminó">🌯${r.qty>1&&w>0?`<sup>${w}</sup>`:''}</button>${w>0?`<button class="wbr un" data-wr="${r.id}:-1" title="Deshacer wrap">↩</button>`:''}</span>`);
+  const hd=`<span class="num">${r.k==='t'?r.n:r.qty+'×'}</span><div><b>${r.name}${r.fin?'<span class="fin">FIN</span>':''}</b><div class="who">${r.k==='t'?r.act:r.qty+(r.qty>1?' personas':' persona')+(w>0?' · '+w+' con wrap':'')}</div></div>`;
   if(full){const ss=Object.keys(r.scAll).sort((a,b)=>order[a]-order[b]);
-   return `<div class="tc wrap cp"><span class="num">${r.k==='t'?r.n:r.qty+'×'}</span><div class="cpn"><b>${r.name}</b><small>${r.k==='t'?r.act:'Extras'}${r.fin?' · <b class="fin">FIN</b> no vuelve a rodar':''}</small><div class="wsc">${ss.map(x=>isDone(x)?`<span class="wc1 cl1">Esc. ${x} ✓ cerrada</span>`:`<span class="wc1">Esc. ${x} abierta</span>`).join('')||'—'}</div></div><span class="wtag">WRAP</span>${wc}</div>`}
+   return `<div class="tc wrap cp"><span class="num">${r.k==='t'?r.n:r.qty+'×'}</span><div class="cpn"><div class="cph"><b>${r.name}</b><span class="wtag">WRAP</span></div><small>${r.k==='t'?r.act:'Extras'}</small>${r.fin?'<small class="finl"><b class="fin">FIN</b> no vuelve a rodar</small>':''}<div class="wsc">${ss.map(x=>isDone(x)?`<span class="wc1 cl1">Esc. ${x} ✓</span>`:`<span class="wc1">Esc. ${x}</span>`).join('')||'—'}</div></div>${wc}</div>`}
   const all0=scs(r),all=all0.filter(x=>!isDone(x)),n=all.filter(x=>okU(r,x)).length,list=all0.filter(x=>isDone(x)||!onlyP||!okU(r,x)).sort((a,b)=>(isDone(a)?1:0)-(isDone(b)?1:0));
   const lines=list.length?list.map(sid=>{const sc=scenes.find(x=>x[0]===sid),ok=okU(r,sid);
    if(isDone(sid))return `<div class="ol cl"><span class="on1 sl"><b>Esc. ${sid}</b><small>${dfl(sid)} · ${sc[1]}</small></span><span></span><span class="stt" style="color:var(--ok)">CERRADA</span></div>`;
-   return `<div class="ol${ok?' ok':''}"><button class="on1 nb sl" data-go="${sid}"><b>Esc. ${sid}</b><small>${dfl(sid)}${r.k==='x'&&r.qty>1?' · necesita '+r.sc[sid]+' de '+r.qty:''} · ${sc[1]}</small></button><span class="sqs">${sqs(r,sid)}</span>${stb(r,sid)}</div>`}).join(''):'<div class="empty">Todas listas ✓</div>';
+   const g=isGrp(r,sid);return `<div class="ol${ok?' ok':''}"><button class="on1 nb sl" ${g?`data-xo="${xk(r,sid)}"`:`data-go="${sid}"`}><b>Esc. ${sid}${g?`<span class="chv">${openX.has(xk(r,sid))?'▾':'▸'}</span>`:''}</b><small>${dfl(sid)}${r.k==='x'?(r.qty>1&&r.sc[sid]<r.qty?' · '+r.sc[sid]+' de '+r.qty:''):' · '+sc[1]}</small></button><span class="sqs">${sqs(r,sid)}</span>${stb(r,sid)}</div>`+xsub(r,sid)}).join(''):'<div class="empty">Todas listas ✓</div>';
   return `<div class="tc${n===all.length?' ok':''}"><div class="tch">${hd}<div class="tcr"><b>${n}/${all.length}</b>${wc}${all0.length?`<button class="chip" data-a="reqall" data-id="${r.id}" data-sc="${all0[0]}" aria-pressed="${all0.every(x=>reqU(r.id,x))}"${ro()?' disabled':''} title="Micrófono en todas sus escenas">Mic</button>`:''}</div></div>${lines}</div>`}).join('');
 }
 function legend(){return `<div class="lg"><b>Qué significan los colores</b>
@@ -432,7 +475,7 @@ function legend(){return `<div class="lg"><b>Qué significan los colores</b>
 <span><i class="sq v wp">V</i><i class="sq m wp">M</i> En proceso (talentos: toca una vez; otro toque = listo; otro = vuelve a blanco)</span>
 <span><i class="sq x ghost">Mic</i> No lleva micrófono en esa escena (tócalo para activarlo; otro toque lo marca listo y otro más lo apaga)</span>
 <span><i class="sq v part">1/2</i> Avance parcial (extras)</span><span><i class="sq v">V</i> Sin empezar</span>
-<span><i class="lgo">LISTO</i> Persona con todos sus pasos hechos (fila verde)</span><span><i class="lgw2">Wrap</i> Ya terminó: deja de contar en las escenas</span>
+<span><i class="lgo">LISTO</i> Persona con todos sus pasos hechos (fila verde)</span><span><i class="lgw2">🌯</i> Wrap: ya terminó, deja de contar en las escenas · <i class="lgw2">↩</i> deshacer</span>
 <em class="lgt">Números de arriba (una casilla por escena)</em>
 <span><i class="tl mini" style="--p:0%">15</i> Sin empezar</span><span><i class="tl mini" style="--p:55%">15</i> En progreso (se va llenando)</span><span><i class="tl mini ok" style="--p:100%">15</i> Lista</span><span><i class="tl mini rec">15</i> Rodando</span><span><i class="rdot" style="background:var(--red)"></i> Punto rojo: escena rodando (el estado cambia a RODANDO)</span><span><i class="rdot" style="background:#b4bac6"></i> Punto gris: no se está rodando (tócalo para activarlo)</span><span><i class="tl mini cl">15</i> Cerrada</span>
 </div>`}
@@ -474,6 +517,8 @@ document.addEventListener('click',e=>{
  const so=e.target.closest('[data-sort]');if(so){sortBy=so.dataset.sort;render();return}
  const rc=e.target.closest('[data-rc]');if(rc&&!ro()&&!rc.disabled){toggleRec(rc.dataset.rc);return}
  const dn=e.target.closest('[data-dn]');if(dn&&!ro()&&!dn.disabled){toggleDone(dn.dataset.dn);return}
+ const xo=e.target.closest('[data-xo]');if(xo){const k=xo.dataset.xo;if(openX.has(k))openX.delete(k);else openX.add(k);render();return}
+ const wi=e.target.closest('[data-wri]');if(wi&&!ro()&&!wi.disabled){const[id,i]=wi.dataset.wri.split(':');setWrapI(id,+i);return}
  const wc=e.target.closest('[data-wrc]');if(wc&&!ro()&&!wc.disabled){const r=byId[wc.dataset.wrc];setWrap(r.id,wrapN(r)>=r.qty?-r.qty:1);return}
  const wr=e.target.closest('[data-wr]');if(wr&&!ro()&&!wr.disabled){const[id,d]=wr.dataset.wr.split(':');setWrap(id,+d);return}
  const bp=e.target.closest('[data-bpick]');if(bp){bsel=bp.dataset.bpick;render();return}
