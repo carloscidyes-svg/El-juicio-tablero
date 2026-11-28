@@ -201,7 +201,7 @@ button.stt.okb{color:var(--ok)}
 .lgt{width:100%;font-style:normal;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-top:6px}
 .lg span{white-space:normal}.lgw2{font-style:normal;font-weight:700;font-size:12px;border:2px solid var(--rule);border-radius:8px;padding:6px 10px;color:var(--mute);background:var(--bg)}
 .tl.mini{display:inline-flex;align-items:center;justify-content:center;width:34px;height:28px;font-size:13px;border-width:2px;cursor:default;font-style:normal}.tl.mini.ok{border-width:3px}
-.dgt{overflow-x:auto;margin:0 0 12px;border:1px solid var(--rule);border-radius:10px}.dgt table{border-collapse:collapse;width:100%;min-width:0;font-size:13px}.dgt th{background:var(--bg2,#f3efe8);font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--rule);text-align:center}.dgt td{padding:8px;border-bottom:1px solid var(--rule);text-align:center;white-space:nowrap}.dgt tr:last-child td{border-bottom:0}.dgt td.l{text-align:left;white-space:normal;font-weight:700;font-size:12px}.dgt td.mc{color:var(--blue);font-weight:700}.dgt td.dn{color:var(--mute);text-decoration:line-through;opacity:.7}.syn{padding:6px 12px 8px;font-size:14px;font-style:italic;color:var(--mut,#666)}
+.dgt{overflow-x:auto;margin:0 0 12px;border:1px solid var(--rule);border-radius:10px}.dgt table{border-collapse:collapse;width:100%;min-width:0;font-size:12px}.dgt th{background:var(--bg2,#f3efe8);font-size:10px;letter-spacing:.02em;text-transform:uppercase;padding:6px 4px;border-bottom:1px solid var(--rule);text-align:center}.dgt td{padding:7px 4px;border-bottom:1px solid var(--rule);text-align:center;white-space:nowrap}.dgt tr:last-child td{border-bottom:0}.dgt td.l{text-align:left;white-space:normal;font-weight:700;font-size:12px}.dgt td.mc{color:var(--blue);font-weight:700}.dgt td.dn{color:var(--mute);text-decoration:line-through;opacity:.7}.syn{padding:6px 12px 8px;font-size:14px;font-style:italic;color:var(--mut,#666)}
 .at{font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:8px 12px 2px;border-top:1px solid var(--rule);color:var(--ink)}
 .al{list-style:none;margin:0;padding:2px 12px 8px;display:flex;flex-wrap:wrap;gap:4px 6px}.al li{font-size:13px;border:1px solid var(--rule);border-radius:99px;padding:2px 9px;background:var(--bg)}
 .sq.v.wp{background:var(--bg);border:3px solid var(--blue);color:var(--blue)}
@@ -310,7 +310,8 @@ function doc(id){const d=S[id]||{};if(d.s)return{req:!!d.req,s:d.s};
  if(d.ves||d.maq||d.mic){const f=scs(r)[0];if(f)o.s[f]={ves:d.ves||0,maq:d.maq||0,mic:d.mic||0,t:d.t||{}}}
  return o}
 const getU=(id,sid)=>{const u=doc(id).s[sid];return u?{...zu(),...u}:zu()};
-const reqU=(id,sid)=>{const d=doc(id),u=d.s[sid];return u&&u.rq!=null?!!u.rq:!!d.req};
+const MIC={t1:['22','30','31'],t3:['22','30','31'],t2:['30','31']};
+const reqU=(id,sid)=>{const d=doc(id),u=d.s[sid];if(u&&u.rq!=null)return !!u.rq;return d.req?true:(MIC[id]||[]).includes(sid)};
 const luU=(r,sid)=>{const g=getU(r.id,sid),n=r.sc[sid];return Math.min(n,g.ves,g.maq,reqU(r.id,sid)?g.mic:n)};
 const okU=(r,sid)=>luU(r,sid)>=r.sc[sid];
 const ro=()=>mode==='ro';
