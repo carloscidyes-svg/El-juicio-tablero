@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tablero de listos D14</title>
+<title>Tablero de listos D15</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -221,8 +221,8 @@ button.stt.okb{color:var(--ok)}
 <body>
 <div class="flagbar"></div>
 <header class="band"><div class="wrap">
-<div class="top"><h1>Tablero de listos · D14</h1><span class="st w" id="st">Conectando…</span></div>
-<p class="sub">Domingo 29 de noviembre de 2026 · El Juicio · Toca una casilla cuando el paso esté terminado. «Listo» se enciende solo cuando están todos los pasos.</p>
+<div class="top"><h1>Tablero de listos · D15</h1><span class="st w" id="st">Conectando…</span></div>
+<p class="sub">Lunes 30 de noviembre de 2026 · El Juicio · Toca una casilla cuando el paso esté terminado. «Listo» se enciende solo cuando están todos los pasos.</p>
 <div class="bar" style="margin-top:12px"><i id="barf" style="width:0"></i></div><div class="tiles" id="tiles"></div>
 <div class="keys" id="keys"></div><div class="finn" id="finn"></div>
 </div></header>
@@ -236,7 +236,7 @@ button.stt.okb{color:var(--ok)}
 <section class="view" id="v-a"><h2 style="margin-top:6px">Desglose del día</h2><p class="who" style="margin:0 0 8px">Solo para consultar. Llamado de talentos y, por escena, todo su desglose. Las escenas cerradas pasan al final.</p><div class="dgt" id="llam"></div><div class="ovg" id="art"></div></section>
 <section class="view" id="v-m"><h2 style="margin-top:6px">Talentos y extras: todas sus escenas</h2><p class="who" style="margin:0 0 4px">Cada cuadro es un talento o un rol de extras con las escenas en las que sale. Marca vestuario (V), maquillaje (M) y micrófono (Mic) por escena.</p><div class="srt" id="srt"></div><h2 style="margin:12px 0 0">Talentos</h2><div class="tgrid" id="mx"></div><h2 style="margin:28px 0 0">Extras</h2><div class="tgrid" id="mx2"></div><div id="lg2"></div></section>
 
-<div class="foot"><span id="note">Los datos del plan salen del llamado D14. Las marcas se guardan al tocar.</span><button id="reset">Reiniciar marcas del día</button></div>
+<div class="foot"><span id="note">Los datos del plan salen del llamado D15. Las marcas se guardan al tocar.</span><button id="reset">Reiniciar marcas del día</button></div>
 </div></main>
 <script>
 {
@@ -255,39 +255,40 @@ async function fbDb(){
 const m=s=>{const[h,mm]=s.split(':').map(Number);return h*60+mm};
 const pad=n=>String(n).padStart(2,'0');
 const hhmm=()=>{const d=new Date();return d.getHours()+':'+pad(d.getMinutes())};
-const today=()=>{const d=new Date();return d.getFullYear()===2026&&d.getMonth()===10&&d.getDate()===23};
+const today=()=>{const d=new Date();return d.getFullYear()===2026&&d.getMonth()===10&&d.getDate()===30};
 const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 /* ---- arte (set dressing y props, del desglose del llamado) ---- */
-const ALL=['22','30','31','63'];
-const sd=[['Tranca de madera puerta',['22']],['Bandera dominicana 1845',['22']],['Bandera dominicana doblada',['22','31']],['Biblia',['22','31']],['Baúles',['22','30','31']],['Cortinas',['22','30','31']],['Aguja',ALL],['Hilos',ALL],['Libros',ALL],['Muebles',ALL],['Puerta de la casa',ALL],['Repisa',ALL],['Retazos de tela',ALL],['Telas color azul, rojo y blanco',ALL],['Lámparas de aceite',ALL],['Mesa de madera',ALL],['Sillas',ALL],['Pequeño baúl',['30','31']],['Periódicos',['31']],['Baúl chal de María',['31']],['Casa de María Trinidad con polvo',['63']],['Cortinas cerradas',['63']],['Objetos con polvo',['63']]];
-const pr=[['Bandera dominicana doblada 1845',['22']],['Cose una camisa blanca',['22']],['Orden de registro del Capitán',['22']],['Vela de cera',ALL],['Tinta y pluma de María',ALL],['Cofre de madera de María',ALL],['Elementos de costurera 1845',['30','31']],['Rosario de madera',['30','31']],['Orden de arresto del Capitán',['30','31']]];
-const sy={'22':'Capitán y soldados registran la casa de María Trinidad','30':'El Capitán llega con orden de arresto para María','31':'María es arrestada y se despide de Ángel','63':'Meses después: Ángel guarda la aguja, queda el retazo tricolor'};
-const dgV=[['Sombrero del Capitán',['22','30','31']],['Sombrero de Ángel',['30','31','63']],['Chal blanco',['31']]];
-const dgA=[['4× armas de soldados 1845',['22','30','31']],['Arma del Capitán',['22','30','31']]];
-const dgC=[['POV: María ve que los soldados van a diferentes puntos a vigilar su casa',['22']],['Haze',['63']]];
-const dgP=[['Extintor',ALL]];
-const dgS=[];
-const callT={1:['6:00','6:00','8:00','W'],3:['6:00','6:00','8:00','WF'],2:['7:00','7:00','Llamado','W']};
+const ALL=['5','6','11'];
+const sd=[['Cortinas',['5']],['Lámparas de aceite',['5']],['Telas color azul, rojo y blanco',['5','6']],['Aguja',ALL],['Baúles',ALL],['Hilos',ALL],['Libros',ALL],['Muebles',ALL],['Puerta de la casa',ALL],['Repisa',ALL],['Retazos de tela',ALL],['Tranca de madera puerta',ALL],['Biblia',ALL],['Cartas',ALL],['Mesa de madera',ALL],['Papeles',ALL],['Periódicos',ALL],['Sillas',ALL],['Cortinas cerradas',['6']],['Pequeño baúl',['6','11']],['Lámpara de aceite encendida',['6','11']]];
+const pr=[['Cera para sellar',['5']],['Sellador',['5']],['Elementos de costurera 1845',['5']],['Carta',['5']],['Documentos a mano',['5']],['Tinta y pluma',['5','6']],['Documentos paquete #1',['5','6']],['Paquete en tela #1',['5','6']],['Vela de cera',ALL],['Mapa Santo Domingo 1845',['6','11']],['Cera sello cartas',['6','11']],['Sello cartas',['6','11']],['Tinta y pluma de María',['11']],['Documento Ravelo',['11']]];
+const sy={'5':'Andrés y Ravelo informan a María que arrestaron a dos más','6':'Todos intentan buscar aliados y saben que la conspiración ha comenzado','11':'Isabel avisa a María y demás que la están observando'};
+const dgV=[];
+const dgA=[['Cuchillo de Andrés',['11']]];
+const dgC=[['Habitación casi a oscuras',['6']],['Luz de lámpara de aceite',['6']],['Sombra debajo de la puerta',['6']]];
+const dgP=[['Extintor',ALL],['Sombra debajo de la puerta',['6']]];
+const dgS=[['Paso de soldados por la calle',['5']],['Pasos en la calle',['6']],['Golpe en la puerta',['11']]];
+const callT={1:['6:00','6:00','8:00','W'],6:['6:00','6:00','8:00','W'],9:['6:00','6:00','8:00','SW'],11:['6:00','6:00','Llamado','SW'],40:['7:00','7:00','Llamado','SWF']};
 const artOf=(L,sid)=>L.filter(x=>x[1].includes(sid)).map(x=>x[0]);
 /* ---- datos del llamado ---- */
 const cast=[
-[1,'María Trinidad Sánchez','Ruth Emeterio',['22','30','31'],'6:30','7:00','7:30'],
-[3,'Capitán','Fremy Feliz',['22','30','31'],'7:00','6:30','7:30',1],
-[2,'Ángel','Iván Díaz',['30','31','63'],'8:00','7:30','8:30']];
-const grp=[['A','6:30','6:30','7:30',[['Soldados casa María',2,{'22':2,'30':2,'31':2}]]],['B','7:30','7:30','8:30',[['Soldados calle 1845',2,{'30':2,'31':2}]]]];
+[1,'María Trinidad Sánchez','Ruth Emeterio',['5','6','11'],'7:00','6:30','7:30'],
+[6,'Andrés Aybar','Luis Santana',['5','6','11'],'6:30','6:45','7:00'],
+[9,'Juan Nepomuceno Ravelo','Ariel Zamora',['5','6','11'],'7:00','6:30','7:00'],
+[11,'Manuel Morales','Iban Marrero',['6','11'],'7:30','7:00','8:00'],
+[40,'Isabel Vecina','Carolina Snelders',['11'],'8:00','7:30','8:30']];
+const grp=[];
 const scenes0=[
-['22','Casa de María Trinidad 1845 · interior','El Capitán y los soldados registran la casa de María Trinidad.'],
-['30','Casa de María Trinidad 1845 · interior','El Capitán llega con orden de arresto para María.'],
-['31','Casa de María Trinidad 1845 · interior','María es arrestada y se despide de Ángel.'],
-['63','Casa de María Trinidad 1845 · interior','Meses después: Ángel guarda la aguja, queda el retazo tricolor.']];
-const DF={'22':'6','30':'8','31':'8','63':'15'};
+['5','Casa de María Trinidad 1845 · interior','Andrés y Ravelo informan a María que arrestaron a dos más.'],
+['6','Casa de María Trinidad 1845 · interior','Todos intentan buscar aliados y saben que la conspiración ha comenzado.'],
+['11','Casa de María Trinidad 1845 · interior','Isabel avisa a María y demás que la están observando.']];
+const DF={'5':'2','6':'2','11':'3'};
 const dfl=sid=>'DF '+DF[sid];
 let scenes=scenes0.slice();
 let order=Object.fromEntries(scenes.map((s,i)=>[s[0],i]));
 const rows=[];
 cast.forEach(c=>rows.push({fin:!!c[7],id:'t'+c[0],k:'t',n:c[0],name:c[1],act:c[2],qty:1,sc:Object.fromEntries(c[3].map(s=>[s,1])),pv:c[4],pm:c[5],lis:c[6]}));
 grp.forEach(g=>g[4].forEach((e,i)=>rows.push({id:'x'+g[0]+i,k:'x',g:g[0],name:e[0],qty:e[1],sc:e[2],pv:g[1],pm:g[1],lis:g[3]})));
-rows.forEach(r=>{r.q0=r.qty;r.sc0={...r.sc};r.scAll={...r.sc};if(r.k==='t')r.ll=r.n===1?'6:00':'6:00'});
+rows.forEach(r=>{r.q0=r.qty;r.sc0={...r.sc};r.scAll={...r.sc};if(r.k==='t')r.ll=(callT[r.n]||['6:00'])[0]});
 const byId=Object.fromEntries(rows.map(r=>[r.id,r]));
 let cfg={need:{},qty:{}};
 function applyCfg(){
@@ -310,7 +311,7 @@ const scs=r=>Object.keys(r.sc).sort((a,b)=>order[a]-order[b]);
 const units=()=>rows.flatMap(r=>scs(r).map(s=>({r,s,need:r.sc[s]})));
 const tot=()=>units().reduce((a,u)=>a+u.need,0);
 /* ---- estado: una ficha por persona y, dentro, una por escena ---- */
-let sortBy='id';let S={},mode='local',sel='22',bsel='22',onlyP=false,armed=false,db=null;
+let sortBy='id';let S={},mode='local',sel='5',bsel='5',onlyP=false,armed=false,db=null;
 const zu=()=>({ves:0,maq:0,mic:0,vw:0,mw:0,t:{}});
 function doc(id){const d=S[id]||{};if(d.s)return{req:!!d.req,s:d.s};
  const r=byId[id],o={req:!!d.req,s:{}};
@@ -322,7 +323,7 @@ const getU=(id,sid)=>{const u=doc(id).s[sid],o=u?{...zu(),...u}:zu(),r=byId[id];
  if(r&&r.k==='x'){const m=maskX(r,sid);Object.keys(XK).forEach(f=>{const k=XK[f];o[k]=o[k]!=null?o[k]:(1<<(o[f]||0))-1;o[f]=pc(o[k]&m)});o.vwi=(o.vwi||0)&~o.vi;o.mwi=(o.mwi||0)&~o.mi}
  return o};
 const bitOf=(r,sid,f,i)=>!!((getU(r.id,sid)[XK[f]]||0)&(1<<i));
-const MIC={t1:['22','30','31'],t3:['22','30','31'],t2:['30','31']};
+const MIC={t1:['5','6','11'],t6:['5','6','11'],t9:['5','6','11'],t11:['6','11'],t40:['11']};
 const reqU=(id,sid)=>{const d=doc(id),u=d.s[sid];if(u&&u.rq!=null)return !!u.rq;return d.req?true:(MIC[id]||[]).includes(sid)};
 const luU=(r,sid)=>{const g=getU(r.id,sid),n=r.sc[sid];return Math.min(n,g.ves,g.maq,reqU(r.id,sid)?g.mic:n)};
 const okU=(r,sid)=>luU(r,sid)>=r.sc[sid];
@@ -332,8 +333,8 @@ const setStatus=(t,w)=>{const e=$('#st');e.textContent=t;e.className='st'+(w?' w
 function fail(e){if(e&&e.code==='invalid_argument'){mode='ro';setStatus('Solo lectura',1);render()}else setStatus('Sin conexión, reintenta',1)}
 function write(id,obj){
  S[id]=obj;render();
- if(mode==='live'&&db){q[id]=(q[id]||Promise.resolve()).then(()=>db.doc('estado14/'+id).set(obj)).catch(fail)}
- else if(mode==='local'){try{localStorage.setItem('d14estado',JSON.stringify(S))}catch(e){}}
+ if(mode==='live'&&db){q[id]=(q[id]||Promise.resolve()).then(()=>db.doc('estado15/'+id).set(obj)).catch(fail)}
+ else if(mode==='local'){try{localStorage.setItem('d15estado',JSON.stringify(S))}catch(e){}}
 }
 function act(id,sid,a){
  if(ro())return;const r=byId[id],d=JSON.parse(JSON.stringify(doc(id))),T=r.sc[sid],s=hhmm();
@@ -358,8 +359,8 @@ function act(id,sid,a){
  write(id,d);
 }
 function saveCfg(){applyCfg();render();
- if(mode==='live'&&db){q.cfg=(q.cfg||Promise.resolve()).then(()=>db.doc('cfg14/ajustes').set(cfg)).catch(fail)}
- else if(mode==='local'){try{localStorage.setItem('d14cfg',JSON.stringify(cfg))}catch(e){}}}
+ if(mode==='live'&&db){q.cfg=(q.cfg||Promise.resolve()).then(()=>db.doc('cfg15/ajustes').set(cfg)).catch(fail)}
+ else if(mode==='local'){try{localStorage.setItem('d15cfg',JSON.stringify(cfg))}catch(e){}}}
 function moveScene(id,d){const ids=scenes.map(x=>x[0]),i=ids.indexOf(id),j=i+d;if(j<0||j>=ids.length)return;
  [ids[i],ids[j]]=[ids[j],ids[i]];cfg={...cfg,order:ids};saveCfg()}
 function resetOrder(){cfg={...cfg};delete cfg.order;saveCfg()}
@@ -537,13 +538,13 @@ addEventListener('hashchange',route);route();render();
 (async()=>{
  try{db=await window.claude?.use('db')}catch(e){db=null}
  if(!db&&!window.claude&&FB.apiKey){try{db=await fbDb()}catch(e){db=null}}
- if(!db){mode='local';try{S=JSON.parse(localStorage.getItem('d14estado')||'{}');cfg=JSON.parse(localStorage.getItem('d14cfg')||'{"need":{},"qty":{}}');applyCfg()}catch(e){S={}}setStatus('Solo en este teléfono',1);render();return}
+ if(!db){mode='local';try{S=JSON.parse(localStorage.getItem('d15estado')||'{}');cfg=JSON.parse(localStorage.getItem('d15cfg')||'{"need":{},"qty":{}}');applyCfg()}catch(e){S={}}setStatus('Solo en este teléfono',1);render();return}
  mode='live';
  try{const u=await window.claude?.use('user');if(u&&(await u.can('data.write'))===false)mode='ro'}catch(e){}
  setStatus(mode==='ro'?'Solo lectura':'En vivo · compartido',mode==='ro');
  const tm=setTimeout(()=>setStatus('Sin respuesta del servidor',1),10000);
- db.doc('cfg14/ajustes').onSnapshot(d=>{cfg=d.exists?d.data():{need:{},qty:{}};applyCfg();render()},()=>{});
- db.collection('estado14').onSnapshot(sn=>{
+ db.doc('cfg15/ajustes').onSnapshot(d=>{cfg=d.exists?d.data():{need:{},qty:{}};applyCfg();render()},()=>{});
+ db.collection('estado15').onSnapshot(sn=>{
   if(!sn.metadata.fromCache){clearTimeout(tm);setStatus(mode==='ro'?'Solo lectura':'En vivo · compartido',mode==='ro')}
   const n={};sn.docs.forEach(d=>{n[d.id]=d.data()});S=n;render()
  },err=>{clearTimeout(tm);setStatus('Sin conexión compartida',1)});
