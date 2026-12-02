@@ -280,7 +280,9 @@ const scenes0=[
 ['26','Casa de María Trinidad 1845 · interior','María enseña a coser a Ana; Ángel la visita.'],
 ['28','Casa de María Trinidad 1845 · interior','Ana avisa a María y Ángel que arrestaron a Don Rafael.']];
 const DF={'24':'6','26':'7','28':'7'};
-const dfl=sid=>'DF '+DF[sid];
+const DN={'24':'Noche','26':'Atardecer','28':'Noche'};
+const DNI={Día:'☀️',Noche:'🌙',Atardecer:'🌆'};
+const dfl=sid=>'DF '+DF[sid]+(DN[sid]?' · '+DNI[DN[sid]]+' '+DN[sid]:'');
 let scenes=scenes0.slice();
 let order=Object.fromEntries(scenes.map((s,i)=>[s[0],i]));
 const rows=[];
