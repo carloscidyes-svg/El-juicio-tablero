@@ -12,7 +12,7 @@ Vistas: Resumen (casillas con el estado de cada escena y una tarjeta por escena)
 ```bash
 git init -b main
 git add .
-git commit -m "Tablero de listos D16"
+git commit -m "Tablero de listos D17"
 git remote add origin https://github.com/TU-USUARIO/TU-REPO.git
 git push -u origin main
 ```
