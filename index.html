@@ -339,7 +339,7 @@ const getU=(id,sid)=>{const u=doc(id).s[sid],o=u?{...zu(),...u}:zu(),r=byId[id];
  if(r&&r.k==='x'){const m=maskX(r,sid);Object.keys(XK).forEach(f=>{const k=XK[f];o[k]=o[k]!=null?o[k]:(1<<(o[f]||0))-1;o[f]=pc(o[k]&m)});o.vwi=(o.vwi||0)&~o.vi;o.mwi=(o.mwi||0)&~o.mi}
  return o};
 const bitOf=(r,sid,f,i)=>!!((getU(r.id,sid)[XK[f]]||0)&(1<<i));
-const MIC={};
+const MIC={t1:['2'],t12:['2'],t28:['2'],t30:['2'],t31:['2'],t22:['8'],t39:['8'],t2:['19','27'],t25:['19'],t10:['27']};
 const reqU=(id,sid)=>{const d=doc(id),u=d.s[sid];if(u&&u.rq!=null)return !!u.rq;return d.req?true:(MIC[id]||[]).includes(sid)};
 const luU=(r,sid)=>{const g=getU(r.id,sid),n=r.sc[sid];return Math.min(n,g.ves,g.maq,reqU(r.id,sid)?g.mic:n)};
 const okU=(r,sid)=>luU(r,sid)>=r.sc[sid];
